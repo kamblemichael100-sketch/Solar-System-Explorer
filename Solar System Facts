@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 MY PLANET FACTS APP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #03031f, #0a0a2a);
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+        
+        .container {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(10, 10, 30, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 20px;
+            border: 3px solid gold;
+            box-shadow: 0 30px 50px black;
+        }
+        
+        h1 {
+            text-align: center;
+            color: gold;
+            font-size: 28px;
+            margin-bottom: 5px;
+            text-shadow: 0 0 15px orange;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: cyan;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .planets-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .planet-btn {
+            background: #1a1a3a;
+            border: 2px solid #4a4a8a;
+            border-radius: 20px;
+            padding: 10px 5px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #0a0a1a;
+            transition: all 0.1s;
+        }
+        
+        .planet-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #0a0a1a;
+        }
+        
+        .planet-img {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 5px;
+            border-radius: 40px;
+            overflow: hidden;
+            border: 2px solid gold;
+        }
+        
+        .planet-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .planet-name {
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+        
+        .facts-box {
+            background: #0a0a1f;
+            border-radius: 30px;
+            padding: 20px;
+            border: 2px solid gold;
+            min-height: 250px;
+            margin-bottom: 15px;
+            color: white;
+            font-size: 16px;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+        
+        .fact-item {
+            padding: 5px 10px;
+            margin: 5px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border-left: 4px solid gold;
+        }
+        
+        .back-btn {
+            background: gold;
+            border: none;
+            border-radius: 40px;
+            padding: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #0a0a2a;
+            width: 100%;
+            cursor: pointer;
+            border-bottom: 5px solid #b8860b;
+        }
+        
+        .back-btn:active {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌌 MY SOLAR SYSTEM</h1>
+        <div class="subtitle">⭐ 8 planets + 1 dwarf planet ⭐</div>
+        
+        <div class="planets-grid" id="menuGrid">
+            <!-- Row 1 -->
+            <div class="planet-btn" onclick="showPlanet('mercury')">
+                <div class="planet-img">
+                    <img src="https://i.ibb.co/YBTNz0qk/pia15162-mercury-basins-messenger-16x9-1.jpg" alt="Mercury">
+                </div>
+                <div class="planet-name">MERCURY</div>
+            </div>
+            <div class="planet-btn" onclick="showPlanet('venus')">
+                <div class="planet-img">
+                    <img src="https://i.ibb.co/NnxWjk4P/venus-mariner-10-pia23791-fig2-16x9-1.jpg" alt="Venus">
+                </div>
+                <div class="planet-name">VENUS</div>
+            </div>
+            <div class="planet-btn" onclick="showPlanet('earth')">
+                <div class="planet-img">
+                    <img src="https://i.ibb.co/0VjmwBZF/blue-marble-apollo-17-16x9-1.jpg" alt="Earth">
+                </div>
+                <div class="planet-name">EARTH</div>
+            </div>
+            
+            <!-- Row 2 -->
+            <div class="planet-btn" onclick="showPlanet('mars')">
+                <div class="planet-img">
+                    <img src="https://i.ibb.co/Zz30nGsn/mars-full-globe-16x9-1.jpg" alt="Mars">
+                </div>
+                <div class="planet-name">MARS</div>
+            </div>
+            <div class="planet-btn" onclick="showPlanet('jupiter')">
+                <div class="planet-img">
+                    <img src="https://i.ibb.co/XkjRZbvH/jupiter-marble-pia22946-16x9-1.jpg" alt="Jupiter">
+                </div>
+                <div class="planet-name">JUPITER</div>
+            </div>
+            <div class="planet-btn" onclick="showPlanet('saturn')">
+                <div class="planet-img">
+                    <img src="https://i.ibb.co/QFBPK855/saturn-farewell-pia21345-sse-banner-1920x640-1.jpg" alt="Saturn">
+                </div>
+                <div class="planet-name">SATURN</div>
+            </div>
+            
+            <!-- Row 3 -->
+            <div class="planet-btn" onclick="showPlanet('uranus')">
+                <div class="planet-img">
+                    <img src="https://i.ibb.co/pBGrrs68/uranus-pia18182-16x9-1.jpg" alt="Uranus">
+                </div>
+                <div class="planet-name">URANUS</div>
+            </div>
+            <div class="planet-btn" onclick="showPlanet('neptune')">
+                <div class="planet-img">
+                    <img src="https://i.ibb.co/7dcXZtvM/pia01492-neptune-full-disk-16x9-1.jpg" alt="Neptune">
+                </div>
+                <div class="planet-name">NEPTUNE</div>
+            </div>
+            <div class="planet-btn" onclick="showPlanet('pluto')">
+                <div class="planet-img">
+                    <img src="https://i.ibb.co/GvsM7WSN/pluto-new-horizons-pia20291-16x9-1.jpg" alt="Pluto">
+                </div>
+                <div class="planet-name">PLUTO</div>
+            </div>
+        </div>
+        
+        <!-- Facts Display Area -->
+        <div class="facts-box" id="factDisplay">
+            <div style="text-align: center; color: #888; margin-top: 30px;">
+                ✨ TAP A PLANET ABOVE ✨<br>
+                ⬆️⬆️⬆️
+            </div>
+        </div>
+        
+        <button class="back-btn" onclick="resetFacts()">🔄 BACK TO MENU</button>
+    </div>
+
+    <script>
+        function showPlanet(planet) {
+            let facts = "";
+            
+            if(planet === "mercury") {
+                facts = "☿️ MERCURY ☿️\n\n" +
+                        "• Daytime: 430°C, Nighttime: -180°C\n" +
+                        "• Smallest planet in solar system\n" +
+                        "• Closest to the Sun\n" +
+                        "• One day = 59 Earth days\n" +
+                        "• Surface full of craters like our Moon\n" +
+                        "• No moons";
+            }
+            else if(planet === "venus") {
+                facts = "♀️ VENUS ♀️\n\n" +
+                        "• Hottest planet: 475°C (even hotter than Mercury!)\n" +
+                        "• Rotates backwards compared to other planets\n" +
+                        "• One day is LONGER than one year\n" +
+                        "• Atmosphere is toxic sulfuric acid\n" +
+                        "• Brightest object in sky after Sun & Moon\n" +
+                        "• Called Earth's 'sister planet'";
+            }
+            else if(planet === "earth") {
+                facts = "🌍 EARTH 🌍\n\n" +
+                        "• Only planet known to have life!\n" +
+                        "• 71% covered in water\n" +
+                        "• 1 moon (just called 'The Moon')\n" +
+                        "• 24 hours in a day\n" +
+                        "• 365 days in a year\n" +
+                        "• Atmosphere protects us from radiation";
+            }
+            else if(planet === "mars") {
+                facts = "♂️ MARS ♂️\n\n" +
+                        "• The Red Planet (iron oxide = rust)\n" +
+                        "• Tallest volcano: Olympus Mons (22 km high!)\n" +
+                        "• Has polar ice caps like Earth\n" +
+                        "• 2 moons: Phobos & Deimos\n" +
+                        "• Robots and rovers are exploring it NOW\n" +
+                        "• Humans plan to visit by 2030s";
+            }
+            else if(planet === "jupiter") {
+                facts = "♃ JUPITER ♃\n\n" +
+                        "• LARGEST planet - 1300 Earths fit inside!\n" +
+                        "• Great Red Spot (storm bigger than Earth for 300+ years)\n" +
+                        "• 79 moons! (like a mini solar system)\n" +
+                        "• Strongest magnetic field of all planets\n" +
+                        "• Made of gas - no solid surface\n" +
+                        "• Has faint rings";
+            }
+            else if(planet === "saturn") {
+                facts = "🪐 SATURN 🪐\n\n" +
+                        "• Famous for beautiful rings (made of ice and rock)\n" +
+                        "• Would float in water (less dense than water!)\n" +
+                        "• 82 moons - most in solar system!\n" +
+                        "• 2nd largest planet\n" +
+                        "• Winds up to 1800 km/h\n" +
+                        "• One day = only 10.7 hours";
+            }
+            else if(planet === "uranus") {
+                facts = "⛢ URANUS ⛢\n\n" +
+                        "• Rotates SIDEWAYS - rolls around the Sun like a ball\n" +
+                        "• Ice giant: -224°C (coldest!)\n" +
+                        "• Blue-green color from methane gas\n" +
+                        "• Has 13 faint rings\n" +
+                        "• 27 moons\n" +
+                        "• One day = 17 hours";
+            }
+            else if(planet === "neptune") {
+                facts = "♆ NEPTUNE ♆\n\n" +
+                        "• Windiest planet: 2100 km/h (faster than sound!)\n" +
+                        "• Deep blue color from methane\n" +
+                        "• Takes 165 Earth YEARS to orbit the Sun once\n" +
+                        "• Has dark spots like Jupiter's storms\n" +
+                        "• 14 moons\n" +
+                        "• Faint rings";
+            }
+            else if(planet === "pluto") {
+                facts = "⭐ PLUTO ⭐\n\n" +
+                        "• Was planet #9, now called 'dwarf planet' (since 2006)\n" +
+                        "• Has a HEART on its surface! (Tombaugh Regio)\n" +
+                        "• 5 moons! Charon is biggest (half size of Pluto)\n" +
+                        "• Surface temp: -230°C (super cold!)\n" +
+                        "• Takes 248 Earth years to orbit Sun\n" +
+                        "• Mountains made of WATER ICE (hard as rock!)\n" +
+                        "• Visited by New Horizons spacecraft in 2015\n" +
+                        "• Smaller than Earth's Moon";
+            }
+            
+            document.getElementById('factDisplay').innerHTML = 
+                '<div style="white-space: pre-line;">' + 
+                facts.split('\n').map(f => 
+                    f.trim() ? '<div class="fact-item">' + f + '</div>' : ''
+                ).join('') + 
+                '</div>';
+        }
+        
+        function resetFacts() {
+            document.getElementById('factDisplay').innerHTML = 
+                '<div style="text-align: center; color: #888; margin-top: 30px;">' +
+                '✨ TAP A PLANET ABOVE ✨<br>' +
+                '⬆️⬆️⬆️' +
+                '</div>';
+        }
+    </script>
+</body>
+</html>
